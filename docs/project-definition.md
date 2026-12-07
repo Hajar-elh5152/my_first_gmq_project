@@ -6,7 +6,7 @@ Remplacez les indications entre crochets par les informations propres à votre p
 
 *But : résumer le sujet et, si possible, le territoire étudié.*
 
-Analyse et comparaison de la couverture végétale entre les arrondissements de Sherbrooke à partir d'images Landsat.
+Analyse comparative des méthodes de cartographie et de caractérisation de la végétation urbaine à Sherbrooke à partir des images Landsat et Sentinel-2.
 
 ## 2. Contexte et besoin
 
@@ -16,92 +16,119 @@ Analyse et comparaison de la couverture végétale entre les arrondissements de 
 
 2. Contexte et besoin
 
-La végétation joue un rôle important dans les villes, notamment pour améliorer la qualité de l'environnement et contribuer à réduire les îlots de chaleur urbains.
+La végétation urbaine joue un rôle important dans la qualité de l'environnement et la régulation des températures. Sa cartographie permet de mieux comprendre sa répartition et peut soutenir les décisions en matière d'aménagement urbain.
 
-Ce projet vise à analyser la répartition de la végétation dans les différents arrondissements de Sherbrooke. Les résultats permettront de comparer les superficies végétalisées et de mieux comprendre les différences entre les secteurs de la ville.
+Cependant, les résultats de la détection de la végétation peuvent varier selon les images satellites utilisées, leur résolution spatiale et les indices spectraux calculés.
+
+Ce projet vise à comparer différentes approches de télédétection pour identifier les méthodes les plus adaptées à la cartographie et à la caractérisation des zones végétalisées de Sherbrooke.
 
 ## 3. Problématique
 
 *But : formuler la question principale à laquelle le projet cherchera à répondre.*
 
-Comment utiliser les images satellites et Python pour mesurer et comparer la couverture végétale entre les différents arrondissements de Sherbrooke ?
+Dans quelle mesure le choix du satellite, de la résolution spatiale et des indices spectraux influence-t-il l'identification et la caractérisation des zones végétalisées à Sherbrooke ?
 
 ## 4. Objectifs
 
 *But : préciser ce que le projet doit accomplir. Indiquez un objectif général et quelques objectifs spécifiques.*
 
-- **Objectif général :** Comment utiliser les images satellites et Python pour mesurer et comparer la couverture végétale entre les différents arrondissements de Sherbrooke ?
-
+- **Objectif général :** Comparer différentes approches de télédétection pour identifier et caractériser la végétation urbaine à Sherbrooke à l'aide de Python.
+  
 4. Objectifs
 
 Objectif général : Développer un programme Python permettant d'analyser et de comparer la couverture végétale des arrondissements de Sherbrooke.
 
 - **Objectifs spécifiques :**
-Identifier les données satellitaires nécessaires.
+Identifier et évaluer les images Landsat et Sentinel-2 disponibles pour le territoire étudié.
 
-Calculer l'indice de végétation NDVI à partir des images Landsat.
+Préparer les données satellitaires et vérifier leur qualité.
 
-Identifier les surfaces végétalisées.
+Calculer les indices spectraux NDVI et NDMI.
 
-Calculer les superficies et les pourcentages de végétation par arrondissement.
+Comparer les résultats obtenus avec les deux satellites.
 
-Comparer les résultats entre les arrondissements.
+Évaluer l'influence de la résolution spatiale et des seuils de classification.
 
-Produire une carte et un graphique présentant les résultats.
+Calculer les superficies végétalisées et des indicateurs statistiques.
+
+Produire des cartes et des tableaux comparatifs.
+
+Justifier les choix méthodologiques et documenter les limites des résultats.
 
 ## 5. Périmètre
 
 *But : délimiter le territoire, la période et les éléments inclus ou exclus du projet.*
 
-- **Territoire :** les arrondissements de la ville de Sherbrooke, Québec.
+- **Territoire :** ville de Sherbrooke, Québec.
 
 - **Période envisagée :** été 2024.
-- **Imagerie retenue :**images Landsat 8 ou 9 pour l'été 2024, selon leur disponibilité et leur couverture nuageuse.
-- **Données complémentaires :** limites administratives des arrondissements de Sherbrooke.
-- **Éléments inclus :** surfaces végétalisées détectables à partir des images satellites, notamment les zones boisées et les surfaces herbacées.
+- **Imagerie retenue :**Landsat 8/9 Collection 2 Level-2 et Sentinel-2 Level-2A.
+- **Indices étudiés :** NDVI (indice de végétation par différence normalisée) et NDMI (indice d'humidité par différence normalisée).
+- **Éléments inclus :** surfaces végétalisées détectables, comparaison des images satellites, analyse des indices spectraux et calcul d'indicateurs de végétation.
   
-- **Éléments exclus :** analyse de la biodiversité, de la santé de la végétation et des changements temporels.
+- **Éléments exclus :** analyse de la biodiversité, mesure directe des températures urbaines et évaluation détaillée de la santé de la végétation.
+
+Une comparaison avec une deuxième date pourra être envisagée si les données et le temps disponible le permettent.
 
 ## 6. Résultats attendus
 
 *But : indiquer les livrables prévus et ce qu’ils permettront de comprendre.*
 
+analyse de la biodiversité, mesure directe des températures urbaines et évaluation détaillée de la santé de la végétation.
+
+Une comparaison avec une deuxième date pourra être envisagée si les données et le temps disponible le permettent.
+
+6. Résultats attendus
+
 Le projet devra produire :
 
-Une carte de la couverture végétale de Sherbrooke par arrondissement.
+Des cartes comparatives de la végétation obtenues à partir de Landsat et Sentinel-2.
 
-Une couche géospatiale contenant les zones végétalisées identifiées.
+Des cartes des indices NDVI et NDMI.
 
-Un tableau présentant les superficies et les pourcentages de végétation par arrondissement.
+Un tableau présentant les superficies végétalisées et les valeurs des indices.
 
-Un graphique comparant les différents arrondissements.
+Une comparaison de l'influence de la résolution spatiale et des seuils utilisés.
 
-Un programme Python permettant de réaliser les traitements.
+Une analyse des avantages et des limites de chaque approche.
 
-Une documentation expliquant la méthode utilisée.
+Un programme Python structuré en fonctions simples et documentées.
+
+Une documentation décrivant les données, les traitements et les vérifications effectuées.
 
 ## 7. Contraintes et questions ouvertes
 
 *But : noter les contraintes à prendre en compte et les points qui restent à vérifier ou à décider.*
 
 - **Contraintes :**
- Respecter le délai du projet de fin de session.
+Respecter le délai prévu pour le projet de fin de session.
 
 Utiliser Python pour les traitements.
 
-Utiliser des données libres d'accès.
+Travailler avec des données libres d'accès.
 
-Tenir compte de la résolution spatiale des images Landsat (30 m).
+Vérifier les valeurs NoData, les nuages et les systèmes de coordonnées.
+
+Tenir compte des différences de résolution entre les satellites.
+
+Privilégier une programmation simple, reproductible et facile à expliquer.
 
 - **Hypothèses à vérifier :**
-Des images Landsat exploitables sont disponibles pour l'été 2024.
+Des images Landsat et Sentinel-2 exploitables sont disponibles pour Sherbrooke durant l'été 2024.
 
-Les limites des arrondissements sont disponibles sous forme de données géospatiales.
+Le NDVI et le NDMI apportent des informations complémentaires sur la végétation.
 
-Le NDVI permet de distinguer les surfaces végétalisées pour réaliser la comparaison.
+Les différences de résolution spatiale influencent la détection de certaines zones végétalisées.
+
+Les images des deux satellites peuvent être comparées après une préparation appropriée.
+
 - **Questions ouvertes :**
-Quel seuil de NDVI utiliser pour identifier la végétation ?
+Quelles images sélectionner pour obtenir des conditions d'observation comparables ?
 
-Comment calculer correctement le pourcentage de végétation par arrondissement ?
+Quels seuils utiliser pour identifier la végétation ?
+
+Comment comparer correctement les images de résolutions différentes ?
+
+Quels indicateurs permettent de mieux caractériser les zones végétalisées ?
 
 Comment vérifier la fiabilité des résultats obtenus ?
