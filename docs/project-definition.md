@@ -26,9 +26,9 @@ Dans quelle mesure le choix du satellite, de la résolution spatiale et des indi
   
 4. Objectifs
 
-Objectif général : Développer un programme Python permettant d'analyser et de comparer la couverture végétale des arrondissements de Sherbrooke.
+**Objectif général :** Développer un programme Python permettant d'analyser et de comparer la couverture végétale des arrondissements de Sherbrooke.
 
-- **Objectifs spécifiques :**
+**Objectifs spécifiques :**
 Identifier et évaluer les images Landsat et Sentinel-2 disponibles pour le territoire étudié.
 
 Préparer les données satellitaires et vérifier leur qualité.
