@@ -1,140 +1,133 @@
-# Identification et évaluation des zones vertes à Sherbrooke
+# GMQ710 – Projet de session
 
-## Présentation
+## Analyse comparative de la végétation urbaine à Sherbrooke à partir de Landsat et Sentinel-2
 
-Ce projet vise à localiser et à caractériser les zones vertes sur le territoire de la ville de Sherbrooke. Il devra s’appuyer sur des données en accès libre et des traitements en Python. Les sources, la méthode et les indicateurs seront choisis après l’analyse des données disponibles. Les résultats pourront contribuer à mieux comprendre la répartition des zones végétalisées et leur lien éventuel avec les îlots de chaleur urbains; ce lien ne sera pas évalué directement sans données et méthode adaptées.
+### Présentation
+
+Ce projet vise à comparer différentes approches de télédétection pour identifier et caractériser les zones végétalisées de la ville de Sherbrooke.
+
+L'objectif n'est pas uniquement de calculer les superficies végétalisées, mais aussi d'analyser l'influence du choix du satellite, de la résolution spatiale et des indices spectraux sur les résultats obtenus.
+
+Les traitements seront développés en Python à partir de données géospatiales ouvertes.
 
 ### Problématique
 
-Comment localiser et quantifier les zones végétalisées à Sherbrooke à partir des données disponibles, et quels indicateurs permettent de les caractériser ?
+Dans quelle mesure le choix du satellite, de la résolution spatiale et des indices spectraux influence-t-il l'identification et la caractérisation des zones végétalisées à Sherbrooke ?
 
 ### Objectifs
 
-- Définir ce qui sera considéré comme une zone verte.
-- Identifier et vérifier les données utiles au projet.
-- Cartographier les zones vertes et calculer leurs caractéristiques, notamment leur superficie.
-- Choisir des indicateurs adaptés aux données et aux objectifs.
-- Présenter les résultats et documenter la méthode.
+- Évaluer les caractéristiques et la qualité des images Landsat et Sentinel-2.
+- Calculer et comparer les indices NDVI et NDMI.
+- Étudier l'influence de la résolution spatiale sur l'identification de la végétation.
+- Calculer les superficies végétalisées et des indicateurs statistiques.
+- Produire des cartes et des tableaux comparatifs.
+- Justifier les choix méthodologiques et présenter les limites des résultats.
 
-### Périmètre et limites
+### Périmètre
 
-- **Territoire :** ville de Sherbrooke.
-- **Période envisagée :** été 2024.
-- **Imagerie retenue :** Landsat pour l’été 2024. Le produit, les scènes exactes et leur source restent à documenter et à vérifier.
-- **Éléments inclus :** éléments végétalisés visibles dans les images retenues, sous réserve de préciser leur définition et la taille minimale détectable.
-- **Éléments exclus :** état de santé de la végétation et biodiversité.
-- **Résultats envisagés :** carte des zones vertes, couche avec des attributs (par exemple superficie et catégorie), tableau de synthèse et documentation de la méthode. La liste définitive reste à valider.
-- **Limites à examiner :** disponibilité, date, résolution, couverture, licence et qualité des données; effet de ces limites sur les zones détectées et les indicateurs.
+- **Territoire :** ville de Sherbrooke, Québec.
+- **Période principale :** été 2024.
+- **Données envisagées :** Landsat 8/9 Collection 2 Level-2, Sentinel-2 Level-2A et limites des arrondissements de Sherbrooke.
+- **Indices étudiés :** NDVI et NDMI.
+- **Analyse complémentaire possible :** comparaison de deux dates, selon les données et le temps disponible.
 
 ## Équipe
 
-| Membre | Rôle ou responsabilités |
-| --- | --- |
-| Pierre Perrais | Gestion du projet et architecture |
-| Jean-Marc Tibo | Données et validation |
+| Membre | Rôle et responsabilités |
+|---|---|
+| Hajar El Hatimi | Projet individuel : recherche et préparation des données, programmation Python, vérification des résultats, cartographie et documentation |
 
-Les responsabilités principales sont réparties; le mode de communication reste à convenir.
+L'enseignant a confirmé qu'un projet individuel était possible. La validation du sujet approfondi reste à obtenir.
 
-## Prochaines étapes
+## État d'avancement
 
-1. **Finaliser le cadrage en équipe :** définir une zone verte, les catégories visées, la taille minimale à détecter et les livrables.
-2. **Vérifier l’imagerie Landsat de l’été 2024** dans [l’analyse des données](docs/data-assessment.md) : source, produit, dates des scènes, couverture, format, résolution, CRS, conditions d’accès, qualité et limites; préciser aussi la date exacte de remise.
-3. **Compléter l’inventaire et vérifier les autres données utiles** dans [l’analyse des données](docs/data-assessment.md) : provenance, licence, emprise, unités et adéquation aux objectifs.
-4. **Choisir la méthode après l’analyse des données** et la décrire dans [la conception de la solution](docs/solution-design.md), avec les indicateurs, les formats de sortie et les vérifications prévues.
-5. **Planifier les étapes** en tenant compte de l’échéance d’environ un mois; noter les décisions confirmées et les questions ouvertes dans [le journal du projet](docs/project-journal.md).
-6. **Développer les traitements Python**, vérifier les cartes et les mesures, puis documenter les résultats et leurs limites.
+- [x] Choix initial du territoire et de la thématique.
+- [x] Prise en compte des commentaires du professeur.
+- [x] Révision de la définition du projet.
+- [x] Identification préliminaire des sources de données.
+- [x] Documentation préliminaire de leur qualité et de leurs limites.
+- [ ] Validation de la nouvelle approche par l'enseignant.
+- [ ] Sélection et téléchargement des scènes Landsat et Sentinel-2.
+- [ ] Vérification des bandes, des métadonnées, des CRS et des valeurs NoData.
+- [ ] Développement des traitements Python.
+- [ ] Comparaison et validation des résultats.
+- [ ] Finalisation des cartes, de la documentation et du projet.
 
-Ne supposez pas que les données sont compatibles parce qu’elles s’ouvrent : vérifiez notamment leur CRS, leur emprise, leurs unités et leurs limites avant de les analyser.
+## Méthodologie envisagée
 
-### Validation des développements
+Le programme sera organisé autour de quatre étapes principales :
 
-Après chaque exécution de tests, l’assistant IA présente les résultats et demande au développeur de les valider, soit en consultant le rapport, soit en effectuant une vérification manuelle. Une tâche ou une milestone ne passe à `Terminé` qu’après cette confirmation. Si les tests automatisés ne sont pas disponibles, l’assistant propose des étapes de test manuel et attend le retour du développeur.
+1. **Préparation des données :** lecture des images, contrôle des métadonnées, gestion des nuages et des valeurs NoData, vérification des systèmes de coordonnées.
+2. **Calcul des indices :** calcul du NDVI et du NDMI à partir des bandes appropriées.
+3. **Analyse comparative :** comparaison des résultats selon le satellite, la résolution et les indicateurs retenus.
+4. **Validation et présentation :** vérification des résultats, production de cartes et de tableaux et interprétation des différences.
+
+La méthode définitive sera précisée après l'examen des données disponibles.
 
 ## Données et reproductibilité
 
-- Le `.gitignore` exclut le contenu de `data/` ; seuls les fichiers `.gitkeep` des répertoires `raw/`, `processed/` et `outputs/` préservent la structure dans Git. Ne forcez pas l’ajout de données au dépôt.
-- Ne commitez aucun jeu de données, même s’il est petit. Documentez plutôt sa provenance, sa licence et les étapes permettant de l’obtenir. L’assistant IA doit refuser d’aider à committer des données et peut aider à préparer cette documentation ou un procédé de récupération.
-- Ne commitez jamais de secrets : mots de passe, jetons, clés privées ou fichiers de configuration contenant des identifiants. Le `.gitignore` exclut notamment les `.env`, fichiers `credentials.*` et `secrets.*`, ainsi que les clés et certificats privés. Un `.env.example` doit contenir uniquement des valeurs fictives ou vides ; l’assistant IA doit vérifier le contenu des fichiers avant un commit.
-- Documentez la provenance, la date, la licence et les limites de chaque source de données.
-- Ne versionnez pas de données confidentielles, personnelles ou dont la redistribution n’est pas autorisée.
-- Évitez d’ajouter au dépôt de gros fichiers reproductibles ou téléchargeables ; expliquez plutôt où les obtenir et comment les préparer.
-- Conservez les données originales sans les modifier. Placez les données préparées et les résultats dans les répertoires correspondants.
-- Notez les versions des outils et les étapes nécessaires pour reproduire les résultats.
+- Les données originales seront conservées sans modification dans `data/raw/`.
+- Les données préparées seront placées dans `data/processed/`.
+- Les résultats produits seront conservés dans `data/outputs/`.
+- Les jeux de données ne seront pas ajoutés au dépôt GitHub.
+- Leur provenance, leur date, leur licence et leurs limites seront documentées.
+- Les étapes de préparation et les paramètres seront décrits pour permettre la reproduction des résultats.
+- Aucun mot de passe, jeton ou fichier confidentiel ne sera publié.
+
+## Programmation et validation
+
+Le projet utilisera Python avec des fonctions simples et documentées.
+
+Les paramètres importants, notamment les chemins des fichiers et les seuils de classification, seront regroupés au début du programme ou dans une configuration claire.
+
+Les traitements devront vérifier les valeurs NoData, la qualité des données et leur compatibilité spatiale avant les calculs.
+
+Les résultats seront contrôlés progressivement à l'aide de statistiques, de tests simples et de vérifications cartographiques dans QGIS.
+
+Une étape ne sera considérée comme terminée qu'après vérification de son résultat.
 
 ## Travail avec Git
 
-### Pour tous les projets
-
-- Au début de chaque séance de travail, récupérez les changements du dépôt distant avec `git pull --ff-only`. Si vous avez des modifications locales non enregistrées ou si Git signale un conflit, sauvegardez votre travail et résolvez la situation avant de poursuivre ; ne l’écrasez pas.
-- Après validation des changements, publiez-les dans le dépôt distant avec des commits structurés : un changement cohérent par commit et un message concis, par exemple `docs: préciser le démarrage` ou `feat: suivre les décisions`.
-- L’assistant IA peut aider à vérifier l’état Git, préparer les messages et exécuter les commandes si le dépôt le permet et si vous l’autorisez.
-- Ne remplacez pas le travail d’une autre personne sans en discuter.
-- Gardez les décisions sur les données, le CRS, les unités et les méthodes documentées.
-
-### En équipe
-
-- Décidez ensemble de la répartition des tâches et de la façon de signaler les blocages.
-- Si vous connaissez les branches Git, utilisez une branche par tâche et faites relire les changements avant de les intégrer à la branche principale.
-- Évitez de modifier simultanément les mêmes fichiers ; prévenez l’équipe si un fichier partagé doit changer.
-- En cas de conflit, comparez les changements et convenez de la version à conserver au lieu de choisir au hasard.
-
-### En projet individuel
-
-Utilisez aussi des commits comme points de sauvegarde et notez les décisions importantes. Cela facilite le suivi et le retour à une version antérieure.
+- Enregistrer les modifications par commits clairs et cohérents.
+- Vérifier les changements avant de les publier.
+- Éviter de modifier ou de supprimer des fichiers sans nécessité.
+- Conserver les décisions méthodologiques importantes dans le journal du projet.
+- Utiliser la branche principale pour les versions vérifiées.
 
 ## Structure du dépôt
-
-Adaptez cette structure si le projet le nécessite.
 
 ```text
 .
 ├── data/
-│   ├── raw/         # Données sources (non modifiées)
-│   ├── processed/   # Données préparées
-│   └── outputs/     # Résultats produits
-├── docs/            # Cadrage, données, conception et journal
-├── src/             # Code source
-├── tests/           # Tests
-└── dashboard/       # Page HTML et données du tableau de bord
-    ├── index.html
-    └── dashboard-data.json
+│   ├── raw/
+│   ├── processed/
+│   └── outputs/
+├── docs/
+│   ├── project-definition.md
+│   ├── data-assessment.md
+│   ├── solution-design.md
+│   └── project-journal.md
+├── src/
+├── tests/
+├── dashboard/
+└── README.md
 ```
 
-## Afficher le tableau de bord
+Cette structure sera adaptée uniquement si les besoins du projet le justifient.
 
-La page charge automatiquement `dashboard-data.json`. Pour l’afficher dans un navigateur :
+## Suivi du projet
 
-1. Installez l’extension **Live Server** dans VS Code, si nécessaire.
-2. Ouvrez `dashboard/index.html`, puis cliquez sur **Go Live** dans la barre d’état ou choisissez **Open with Live Server** dans le menu contextuel.
-3. La page s’ouvre dans votre navigateur. Vous pouvez aussi ouvrir l’adresse locale fournie par Live Server dans le navigateur intégré de VS Code, si disponible.
+Le journal du projet servira à noter les étapes réalisées, les difficultés rencontrées, les décisions méthodologiques et les vérifications effectuées.
 
-Les milestones qui contiennent des sous-étapes se replient et se déplient en cliquant sur leur titre. Survolez leur nom pour afficher l’indication « Cliquer pour voir les sous-étapes ». Un seul milestone peut être ouvert à la fois.
+Le tableau de bord présent dans le dossier `dashboard/` pourra être actualisé pour présenter l'avancement du projet. Les exemples fictifs du modèle devront être remplacés avant son utilisation.
 
-## Identifiants de suivi
+## Outils envisagés
 
-Utilisez des identifiants stables dans le journal et le tableau de bord : `M-01` pour une milestone, `T-001` pour une tâche et `D-001` pour une décision. Attribuez les numéros dans l’ordre, ne les réutilisez pas et conservez-les si le libellé ou le statut change.
+- **Python :** traitements géospatiaux et calculs.
+- **QGIS :** inspection des données et vérification cartographique.
+- **GitHub :** suivi des modifications et documentation.
 
-Les sous-étapes du cadrage reprennent les rubriques des documents de définition, d’analyse des données et de conception. Les autres milestones contiennent des sous-étapes génériques à adapter. Modifiez `dashboard/dashboard-data.json` pour ajuster chaque statut (`À faire`, `En cours`, `Terminé`), ainsi que la phase et la progression globale.
-
-Les décisions à suivre sont les choix qui ont un impact structurant sur l’architecture de la solution, les formats de données ou le flux de traitement ; les petits choix opérationnels n’ont pas besoin d’être listés. Utilisez le statut `Confirmée`, `En attente`, `Reportée` ou `Suspendue`. Le tableau sépare les décisions confirmées des points à suivre ; les décisions ouvertes ne sont pas présentées comme des choix pris. Le tableau de bord contient quatre décisions marquées `EXEMPLE FICTIF` pour illustrer les statuts : supprimez-les ou remplacez-les avant de l’utiliser pour un projet réel.
-
-```json
-{
-  "id": "D-001",
-  "date": "AAAA-MM-JJ",
-  "decision": "[Décision confirmée]",
-  "status": "Confirmée",
-  "reason": "[Raison de la décision]"
-}
-```
-
-Ajoutez les décisions confirmées et les points structurants à suivre au journal, en distinguant clairement leur statut. Laissez `decisions` vide si le projet n’a encore aucun de ces éléments.
-
-## Outils et exécution
-
-- **Langage :** Python (exigé pour le projet).
-- **Bibliothèques et logiciels :** à choisir après la définition de la méthode.
-- **Installation et exécution :** à documenter lorsque l’environnement et les traitements auront été définis.
+Les bibliothèques Python et les instructions d'exécution seront précisées après le choix définitif des données et de la méthode.
 
 ## Documentation du projet
 
@@ -143,6 +136,10 @@ Ajoutez les décisions confirmées et les points structurants à suivre au journ
 - [Conception de la solution](docs/solution-design.md)
 - [Journal du projet](docs/project-journal.md)
 
-## Références et remerciements
+## Références
 
-Les sources de données, références méthodologiques et licences seront ajoutées après l’inventaire et la sélection des données.
+- USGS EarthExplorer : https://earthexplorer.usgs.gov/
+- Copernicus Data Space : https://dataspace.copernicus.eu/
+- Données Québec : https://www.donneesquebec.ca/
+
+Les références précises des scènes satellitaires et des jeux de données seront ajoutées après leur sélection.
