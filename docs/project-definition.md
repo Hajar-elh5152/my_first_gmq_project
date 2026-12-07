@@ -79,6 +79,7 @@ Une documentation décrivant les données, les traitements et les vérifications
 ## 7. Contraintes et questions ouvertes
 
 - **Contraintes :**
+
 Respecter le délai prévu pour le projet de fin de session.
 
 Utiliser Python pour les traitements.
@@ -92,6 +93,7 @@ Tenir compte des différences de résolution entre les satellites.
 Privilégier une programmation simple, reproductible et facile à expliquer.
 
 - **Hypothèses à vérifier :**
+
 Des images Landsat et Sentinel-2 exploitables sont disponibles pour Sherbrooke durant l'été 2024.
 
 Le NDVI et le NDMI apportent des informations complémentaires sur la végétation.
@@ -101,6 +103,7 @@ Les différences de résolution spatiale influencent la détection de certaines 
 Les images des deux satellites peuvent être comparées après une préparation appropriée.
 
 - **Questions ouvertes :**
+
 Quelles images sélectionner pour obtenir des conditions d'observation comparables ?
 
 Quels seuils utiliser pour identifier la végétation ?
