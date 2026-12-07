@@ -50,7 +50,7 @@ Justifier les choix méthodologiques et documenter les limites des résultats.
 - **Territoire :** ville de Sherbrooke, Québec.
 
 - **Période envisagée :** été 2024.
-- **Imagerie retenue :**Landsat 8/9 Collection 2 Level-2 et Sentinel-2 Level-2A.
+- **Imagerie retenue :** Landsat 8/9 Collection 2 Level-2 et Sentinel-2 Level-2A.
 - **Indices étudiés :** NDVI (indice de végétation par différence normalisée) et NDMI (indice d'humidité par différence normalisée).
 - **Éléments inclus :** surfaces végétalisées détectables, comparaison des images satellites, analyse des indices spectraux et calcul d'indicateurs de végétation.
   
@@ -59,12 +59,6 @@ Justifier les choix méthodologiques et documenter les limites des résultats.
 Une comparaison avec une deuxième date pourra être envisagée si les données et le temps disponible le permettent.
 
 ## 6. Résultats attendus
-
-analyse de la biodiversité, mesure directe des températures urbaines et évaluation détaillée de la santé de la végétation.
-
-Une comparaison avec une deuxième date pourra être envisagée si les données et le temps disponible le permettent.
-
-6. Résultats attendus
 
 Le projet devra produire :
 
