@@ -1,4 +1,4 @@
-# GMQ710 – Projet de session
+# GMQ710 - Projet de session
 
 ## Analyse comparative de la végétation urbaine à Sherbrooke à partir de Landsat et Sentinel-2
 
