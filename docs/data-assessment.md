@@ -1,41 +1,35 @@
 # Analyse des données
 
-Remplacez les indications entre crochets par les informations connues. Si un élément n’a pas encore été vérifié, indiquez-le.
-
 ## 1. Sources des données
 
-*But : identifier les données utilisées et leur provenance.*
+Pour réaliser ce projet, deux jeux de données principaux sont nécessaires : les images satellites Landsat et les limites administratives des arrondissements de Sherbrooke.
 
-Ajoutez une ligne par jeu de données. Inscrivez « à vérifier » si une information est inconnue.
-
-| Jeu de données | Source ou lien | Format | Date des données | Licence ou conditions |
-| --- | --- | --- | --- | --- |
-| Imagerie Landsat (scènes à sélectionner) | Source de téléchargement et organisme à documenter | Produit et format à vérifier | Été 2024; dates exactes à sélectionner | Conditions d’accès et de redistribution à vérifier |
+| Jeu de données | Source ou lien | Format | Date des données | Conditions de licence |
+|---|---|---|---|---|
+| Imagerie Landsat 8/9, Collection 2 Level-2 | USGS EarthExplorer : https://earthexplorer.usgs.gov/ | GeoTIFF | Été 2024, dates des scènes à sélectionner | Données publiques, utilisation libre |
+| Limites des arrondissements de Sherbrooke | Ville de Sherbrooke, Données Québec : https://donneesquebec.ca/recherche/dataset/b9dead8be4ea41f695ce5f82f0d5e93e_0 | GeoJSON | Date de validité pour 2024 à vérifier | CC BY 4.0, attribution de la source |
 
 ## 2. Description et adéquation
 
-*But : résumer ce que contiennent les données et leur pertinence pour le projet.*
-
-Complétez une ligne par jeu de données.
-
 | Jeu de données | Contenu et variables utiles | Couverture géographique et temporelle | Pertinence pour les objectifs |
-| --- | --- | --- | --- |
-| Imagerie Landsat (produit à préciser) | Bandes et métadonnées utiles à inventorier après sélection du produit | Scènes couvrant Sherbrooke durant l’été 2024; emprise et dates à vérifier | Source retenue pour repérer les surfaces végétalisées; capacité à distinguer les catégories et petites surfaces à évaluer selon le produit et sa résolution |
+|---|---|---|---|
+| Images Landsat 8/9 | Bandes rouge et proche infrarouge nécessaires au calcul du NDVI, bande QA_PIXEL pour la qualité | Images couvrant Sherbrooke durant l'été 2024, scènes exactes à confirmer | Identifier les surfaces végétalisées et estimer leur superficie |
+| Limites des arrondissements | Polygones des arrondissements et attributs administratifs à vérifier | Territoire de Sherbrooke, date de validité à vérifier | Délimiter les secteurs d'analyse et comparer les proportions de végétation |
 
-L’équipe a retenu Landsat pour l’été 2024. Le produit, les scènes exactes, la source de téléchargement et leurs caractéristiques restent à documenter; aucune scène précise n’est encore confirmée.
+Les images Landsat permettront de calculer l'indice de végétation NDVI afin d'identifier les surfaces végétalisées. Les limites des arrondissements seront utilisées pour comparer les superficies et les pourcentages de végétation entre les différents secteurs.
+
+Les sources ont été identifiées, mais les fichiers n'ont pas encore été téléchargés ni examinés.
 
 ## 3. Système de coordonnées et unités
 
-*But : vérifier que les données spatiales sont correctement référencées et comparables.*
-
-- **CRS des scènes et des autres couches :** à vérifier dans les métadonnées après sélection des données.
-- **Unités utilisées :** à vérifier dans les métadonnées; préciser les unités des mesures calculées.
-- **Compatibilité ou conversion nécessaire :** à déterminer après comparaison des CRS et unités des données retenues.
+- **CRS des scènes et des autres couches :** à vérifier dans les métadonnées après téléchargement.
+- **Unités utilisées :** NDVI sans unité, superficies calculées en mètres carrés (m²) et en hectares (ha), après utilisation d'un système de coordonnées projeté approprié.
+- **Compatibilité ou conversion nécessaire :** vérifier les systèmes de coordonnées des images Landsat et des limites des arrondissements. Une reprojection pourrait être nécessaire pour assurer leur compatibilité et calculer les superficies.
 
 ## 4. Qualité, limites et risques
 
-*But : noter les problèmes qui pourraient affecter l’analyse ou l’interprétation des résultats.*
+- **Qualité et complétude :** vérifier la disponibilité des images Landsat pour l'été 2024, la couverture du territoire de Sherbrooke, la présence de nuages, les pixels sans données et la qualité des métadonnées. Vérifier également que les limites administratives couvrent correctement les arrondissements.
 
-- **Qualité et complétude :** dates d’acquisition, couverture de Sherbrooke, résolution, couverture nuageuse et métadonnées à vérifier pour chaque scène.
-- **Limites ou biais connus :** produit, dates exactes, résolution et conditions d’accès encore inconnus; la détection dépendra des caractéristiques vérifiées des scènes.
-- **Effet possible sur les résultats :** les scènes disponibles et leur résolution peuvent limiter la détection des petites zones et la comparabilité des secteurs; effet à évaluer avant de fixer un seuil minimal.
+- **Limites ou biais connus :** la résolution spatiale de 30 m des bandes Landsat utilisées peut limiter la détection des petites surfaces végétalisées. Le choix du seuil NDVI peut également influencer les résultats. La date de validité des limites administratives reste à vérifier.
+
+- **Effet possible sur les résultats :** certaines petites zones de végétation pourraient ne pas être détectées correctement. La présence de nuages et les différences entre les dates d'acquisition peuvent également influencer les superficies estimées. Des vérifications seront nécessaires avant de comparer les arrondissements.
