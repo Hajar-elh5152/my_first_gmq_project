@@ -1,16 +1,10 @@
 # Définition du projet
 
-Remplacez les indications entre crochets par les informations propres à votre projet.
-
 ## 1. Titre du projet
-
-*But : résumer le sujet et, si possible, le territoire étudié.*
 
 Analyse comparative des méthodes de cartographie et de caractérisation de la végétation urbaine à Sherbrooke à partir des images Landsat et Sentinel-2.
 
 ## 2. Contexte et besoin
-
-*But : expliquer pourquoi le sujet est important et à qui le projet pourrait être utile.*
 
 Analyse et comparaison de la couverture végétale entre les arrondissements de Sherbrooke à partir d'images Landsat.
 
@@ -24,13 +18,9 @@ Ce projet vise à comparer différentes approches de télédétection pour ident
 
 ## 3. Problématique
 
-*But : formuler la question principale à laquelle le projet cherchera à répondre.*
-
 Dans quelle mesure le choix du satellite, de la résolution spatiale et des indices spectraux influence-t-il l'identification et la caractérisation des zones végétalisées à Sherbrooke ?
 
 ## 4. Objectifs
-
-*But : préciser ce que le projet doit accomplir. Indiquez un objectif général et quelques objectifs spécifiques.*
 
 - **Objectif général :** Comparer différentes approches de télédétection pour identifier et caractériser la végétation urbaine à Sherbrooke à l'aide de Python.
   
@@ -57,8 +47,6 @@ Justifier les choix méthodologiques et documenter les limites des résultats.
 
 ## 5. Périmètre
 
-*But : délimiter le territoire, la période et les éléments inclus ou exclus du projet.*
-
 - **Territoire :** ville de Sherbrooke, Québec.
 
 - **Période envisagée :** été 2024.
@@ -71,8 +59,6 @@ Justifier les choix méthodologiques et documenter les limites des résultats.
 Une comparaison avec une deuxième date pourra être envisagée si les données et le temps disponible le permettent.
 
 ## 6. Résultats attendus
-
-*But : indiquer les livrables prévus et ce qu’ils permettront de comprendre.*
 
 analyse de la biodiversité, mesure directe des températures urbaines et évaluation détaillée de la santé de la végétation.
 
@@ -97,8 +83,6 @@ Un programme Python structuré en fonctions simples et documentées.
 Une documentation décrivant les données, les traitements et les vérifications effectuées.
 
 ## 7. Contraintes et questions ouvertes
-
-*But : noter les contraintes à prendre en compte et les points qui restent à vérifier ou à décider.*
 
 - **Contraintes :**
 Respecter le délai prévu pour le projet de fin de session.
