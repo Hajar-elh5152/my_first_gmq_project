@@ -164,25 +164,67 @@ GMQ710-Projet-Final/
 
 Les dossiers de données ne sont pas transmis dans le dépôt GitHub.
 
-## 7. Exécution du programme
+## 7. Exécution et reproductibilité
 
-Le projet utilise Python 3.10.
+Le projet a été développé avec Python 3.10.
 
-Installer les dépendances :
+### 7.1. Installation
+
+Installer les bibliothèques nécessaires :
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-L'exécution nécessite les images satellitaires et les limites administratives dans les dossiers attendus par les scripts.
+### 7.2. Préparation des données
 
-Après préparation des données, la chaîne de traitement peut être lancée avec :
+Les images satellitaires et les rasters produits ne sont pas inclus dans le dépôt GitHub, conformément aux consignes du cours.
+
+Avant d'exécuter le programme, préparer les fichiers suivants :
+
+| Dossier | Fichiers nécessaires |
+|---|---|
+| `data/raw/sentinel2_20240829/` | B04 et B08 à 10 m ; B8A, B11 et SCL à 20 m (JP2) |
+| `data/raw/sentinel2_20240829/` | `MTD_TL.xml` et `MTD_MSIL2A.xml` |
+| `data/processed/` | `arrondissements_sherbrooke.gpkg` |
+
+**Sentinel-2 :** image Sentinel-2B Level-2A du 29 août 2024, tuile T18TYR.
+
+Identifiant : `S2B_MSIL2A_20240829T153819_N0511_R011_T18TYR_20240829T195134`
+
+Les bandes doivent conserver leurs noms d'origine.
+
+**Landsat 9 :** image Collection 2 Level-2 du 4 septembre 2024.
+
+Identifiant : `LC09_L2SP_013028_20240904_02_T1`
+
+Les bandes B04, B05, B06 et QA_PIXEL sont récupérées par `src/download_landsat.py` à partir de Microsoft Planetary Computer.
+
+**Limites administratives :** le fichier `arrondissements_sherbrooke.gpkg` provient des données ouvertes de la Ville de Sherbrooke. Il contient les quatre arrondissements, avec des géométries valides en EPSG:32618.
+
+La préparation initiale du GeoPackage est réalisée manuellement et n'est pas automatisée dans `main.py`.
+
+### 7.3. Lancement
+
+Une fois les données préparées, exécuter :
 
 ```bash
 python main.py
 ```
 
-**Remarque :** le point d'entrée principal et la reproductibilité complète de la chaîne doivent encore être vérifiés. Certains scripts dépendent des noms et des emplacements des fichiers locaux.
+Le programme réalise le découpage des bandes Sentinel-2, les contrôles de qualité, les calculs NDVI et NDMI, le téléchargement Landsat, la comparaison spatiale à 30 m et la génération des figures.
+
+### 7.4. Validation
+
+La chaîne complète a été exécutée avec succès à partir des données préparées localement.
+
+Les traitements Sentinel-2, Landsat 9, les calculs des indices, la comparaison spatiale et la génération des quatre figures ont été vérifiés.
+
+Les résultats obtenus lors de la reproduction correspondent aux résultats précédents.
+
+Le programme vérifie la présence des données Sentinel-2 et des limites administratives avant de démarrer. Si des fichiers sont manquants, il affiche un message d'erreur.
+
+Les rasters produits sont enregistrés dans `data/processed/` et les cartes dans `figures/`.
 
 ## 8. Perspectives
 
