@@ -24,3 +24,17 @@ secrets.*
 *.pem
 *.p12
 *.pfx
+
+# Satellite imagery and generated rasters
+data/raw/
+data/processed/
+*.jp2
+*.tif
+*.tiff
+*.qgz
+*.qgz~
+
+# Python and VS Code
+__pycache__/
+*.pyc
+.vscode/

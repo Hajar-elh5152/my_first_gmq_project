@@ -1,0 +1,8 @@
+﻿numpy
+rasterio
+geopandas
+matplotlib
+planetary-computer
+pystac
+pystac-client
+affine
