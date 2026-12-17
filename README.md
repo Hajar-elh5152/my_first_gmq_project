@@ -1,4 +1,4 @@
-# Analyse comparative de la végétation urbaine à Sherbrooke à partir de Landsat et Sentinel-2
+﻿# Analyse comparative de la végétation urbaine à Sherbrooke à partir de Landsat et Sentinel-2
 
 **Cours :** GMQ710 - Analyse et programmation en géomatique  
 **Université :** Université de Sherbrooke  
@@ -143,7 +143,7 @@ Les différences observées ne peuvent donc pas être attribuées uniquement aux
 ## 6. Organisation du projet
 
 ```text
-GMQ710-Projet-Final/
+my_first_gmq_project/
 ├── data/
 │   ├── raw/
 │   └── processed/
